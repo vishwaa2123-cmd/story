@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>A Small Story</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 { margin-top: 40px; }
+
+        #typing { margin-top: 20px; }
+
+        .card {
+            margin: 30px auto;
+            padding: 20px;
+            width: 80%;
+            max-width: 500px;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            background: #ff4d6d;
+            color: white;
+            cursor: pointer;
+        }
+
+        input, textarea {
+            width: 80%;
+            margin: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Hi Bharu 💖</h1>
+<p id="typing"></p>
+
+<div class="card">
+    <p>Since 2018, I’ve wanted to tell you something...</p>
+</div>
+
+<div class="card">
+    <p>I’ve always admired your energy, your smile, and your love for dance.</p>
+</div>
+
+<div class="card">
+    <p>I don’t expect anything. I just wanted to say this honestly and respectfully.</p>
+</div>
+
+<button onclick="startMusic()">Click here first ❤️</button>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Reply Form -->
+<div class="card">
+    <h3>If you want to say something...</h3>
+    <form id="replyForm">
+        <input type="text" name="name" placeholder="Your name" required><br>
+        <textarea name="message" placeholder="Your message..." required></textarea><br>
+        <button type="submit">Send 💌</button>
+    </form>
+</div>
+
+<script>
+    // Typing
+    const text = "This is just something I wanted you to know, Bharu...";
+    let i = 0;
+    function type() {
+        if (i < text.length) {
+            document.getElementById("typing").innerHTML += text[i];
+            i++;
+            setTimeout(type, 40);
+        }
+    }
+    type();
+
+    // Music (safe autoplay)
+    function startMusic() {
+        document.getElementById("bgMusic").play();
+    }
+
+    // Reply form
+    document.getElementById("replyForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+
+        await fetch("/reply", {
+            method: "POST",
+            body: formData
+        });
+
+        alert("Message sent 💖");
+        this.reset();
+    });
+</script>
+
+</body>
+</html>
